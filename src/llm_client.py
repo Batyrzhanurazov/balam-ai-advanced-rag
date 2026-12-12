@@ -69,7 +69,8 @@ class LLMClient:
                         "options": {
                             "temperature": temperature,
                             "num_ctx": 4096,
-                            "num_predict": 1000,
+                            "num_predict": 700,
+                            "repeat_penalty": 1.18,
                         },
                     },
                     timeout=180.0,
