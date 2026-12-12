@@ -25,7 +25,7 @@ class LLMClient:
             self.base_url = (
                 base_url or os.getenv("OLLAMA_BASE_URL", "http://127.0.0.1:11434")
             ).rstrip("/")
-            self.model = model or os.getenv("OLLAMA_CHAT_MODEL", "qwen2.5:7b")
+            self.model = model or os.getenv("OLLAMA_CHAT_MODEL", "gemma3:12b")
             self.client = None
         elif self.provider == "gemini":
             self.api_key = api_key or os.getenv("GEMINI_API_KEY")
@@ -69,7 +69,7 @@ class LLMClient:
                         "options": {
                             "temperature": temperature,
                             "num_ctx": 4096,
-                            "num_predict": 700,
+                            "num_predict": 1100,
                             "repeat_penalty": 1.18,
                         },
                     },
