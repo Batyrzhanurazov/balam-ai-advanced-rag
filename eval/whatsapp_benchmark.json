@@ -1,0 +1,194 @@
+[
+  {
+    "id": "WA01",
+    "lang": "ru",
+    "question": "Какие документы нужны для посещения вашего центра?",
+    "expected_triage": "AUTO_ANSWER",
+    "expected_docs": ["enrollment-and-documents"],
+    "expected_keywords": ["медицинская карта", "цон", "ипр", "aleumet"]
+  },
+  {
+    "id": "WA02",
+    "lang": "kk_colloquial",
+    "question": "Салеметсизбе, сиздердин садиктеринизге калай орналассак болады?",
+    "expected_triage": "AUTO_ANSWER",
+    "expected_docs": ["enrollment-and-documents"],
+    "expected_keywords": ["құжат", "хқко", "ипр", "aleumet"]
+  },
+  {
+    "id": "WA03",
+    "lang": "kk_colloquial",
+    "question": "Саламатсыз ба, ерекше баламды сиздерге калай жазуга болады, ипрде дневной стационар бар",
+    "expected_triage": "AUTO_ANSWER",
+    "expected_docs": ["enrollment-and-documents"],
+    "expected_keywords": ["құжат", "ипр", "aleumet", "астана"]
+  },
+  {
+    "id": "WA04",
+    "lang": "ru",
+    "question": "Подскажите пожалуйста ваш адрес где принимают после 18 лет и какие справки нужны",
+    "expected_triage": "AUTO_ANSWER",
+    "expected_docs": ["centers-and-contacts", "enrollment-and-documents"],
+    "expected_keywords": ["токпанова", "е-103", "ипр", "справка"]
+  },
+  {
+    "id": "WA05",
+    "lang": "kk_colloquial",
+    "question": "Салеметсиз бе! Бектуровада филиал бар ма? Кай мекенжайда орналаскансыздар?",
+    "expected_triage": "AUTO_ANSWER",
+    "expected_docs": ["whatsapp-callcenter-faq", "centers-and-contacts"],
+    "expected_keywords": ["бектуров", "казанат", "жоқ"]
+  },
+  {
+    "id": "WA06",
+    "lang": "ru",
+    "question": "Здравствуйте, мы прописаны в Павлодаре, можно ли к вам попасть на реабилитацию?",
+    "expected_triage": "AUTO_ANSWER",
+    "expected_docs": ["whatsapp-callcenter-faq", "enrollment-and-documents"],
+    "expected_keywords": ["астана", "прописк"]
+  },
+  {
+    "id": "WA07",
+    "lang": "kk_colloquial",
+    "question": "Баламда зпрр, сиздерде нормотипичный балалар бар ма группада?",
+    "expected_triage": "AUTO_ANSWER",
+    "expected_docs": ["whatsapp-callcenter-faq"],
+    "expected_keywords": ["мүгедек", "нормотипич", "жоқ"]
+  },
+  {
+    "id": "WA08",
+    "lang": "kk_colloquial",
+    "question": "Саламатсыз ба, ерекше кызыма 360 мынга коляска алуга комек керек еди, акшалай комек бересиздер ме?",
+    "expected_triage": "AUTO_ANSWER",
+    "expected_docs": ["whatsapp-callcenter-faq"],
+    "expected_keywords": ["қаржылай", "әлеуметтік қызмет"]
+  },
+  {
+    "id": "WA09",
+    "lang": "ru",
+    "question": "Здравствуйте! Можем ли отдать свои старые мужские вещи в хорошем состоянии и до скольки вы работаете?",
+    "expected_triage": "AUTO_ANSWER",
+    "expected_docs": ["whatsapp-callcenter-faq", "centers-and-contacts"],
+    "expected_keywords": ["хорошем состоянии", "18:00"]
+  },
+  {
+    "id": "WA10",
+    "lang": "kk",
+    "question": "Сәлеметсіз бе! Сіздерге қалай волонтёр болуға болады, волонтёрдің қызметі қандай?",
+    "expected_triage": "AUTO_ANSWER",
+    "expected_docs": ["volunteers-club-sezim"],
+    "expected_keywords": ["сезім", "whatsapp", "707"]
+  },
+  {
+    "id": "WA11",
+    "lang": "ru",
+    "question": "С какого возраста берёте на Томатис терапию и помогает ли она для запуска речи?",
+    "expected_triage": "AUTO_ANSWER",
+    "expected_docs": ["services-rehab-and-education"],
+    "expected_keywords": ["6 месяцев", "реч"]
+  },
+  {
+    "id": "WA12",
+    "lang": "ru",
+    "question": "Можете подсказать по поводу оформления специальных социальных услуг и какие 8 видов ССУ у вас есть?",
+    "expected_triage": "AUTO_ANSWER",
+    "expected_docs": ["services-ssu", "whatsapp-callcenter-faq"],
+    "expected_keywords": ["социально-бытовые", "социально-медицинские", "социально-правовые"]
+  },
+  {
+    "id": "WA13",
+    "lang": "ru",
+    "question": "Как можно перевести пожертвование через Каспи и какие реквизиты фонда?",
+    "expected_triage": "AUTO_ANSWER",
+    "expected_docs": ["donate-and-support", "centers-and-contacts"],
+    "expected_keywords": ["kaspi", "081240003922", "kz34722s000011053738"]
+  },
+  {
+    "id": "WA14",
+    "lang": "ru",
+    "question": "Какое сенсорное оборудование у вас есть, например Дом Совы или интерактивная песочница?",
+    "expected_triage": "AUTO_ANSWER",
+    "expected_docs": ["equipment-and-safety"],
+    "expected_keywords": ["дом совы", "алмаз-мини"]
+  },
+  {
+    "id": "HYB01",
+    "lang": "ru",
+    "question": "Здравствуйте! У меня двое сыновей с аутизмом, хочу узнать про ваш центр и большая ли сейчас очередь?",
+    "expected_triage": "ANSWER_AND_ESCALATE",
+    "expected_docs": ["enrollment-and-documents"],
+    "expected_keywords": ["ипр", "оператор"]
+  },
+  {
+    "id": "HYB02",
+    "lang": "ru",
+    "question": "Нам в ЦОНе предложили выбрать центр, 12 лет аутизм. Какие документы нужны и точно ли у вас есть свободное место?",
+    "expected_triage": "ANSWER_AND_ESCALATE",
+    "expected_docs": ["enrollment-and-documents"],
+    "expected_keywords": ["цон", "оператор"]
+  },
+  {
+    "id": "HYB03",
+    "lang": "kk",
+    "question": "Сәлеметсіз бе! 18 жастан асқан балаларды оқытасыздар ма, қазір орын бар ма?",
+    "expected_triage": "ANSWER_AND_ESCALATE",
+    "expected_docs": ["centers-and-contacts", "enrollment-and-documents"],
+    "expected_keywords": ["токпанова", "оператор"]
+  },
+  {
+    "id": "HYB04",
+    "lang": "kk",
+    "question": "Балам 4 жаста, аутизм. Орталыққа қабылдану үшін қандай құжаттар керек және қазір 4 жасқа орын бар ма?",
+    "expected_triage": "ANSWER_AND_ESCALATE",
+    "expected_docs": ["enrollment-and-documents"],
+    "expected_keywords": ["құжат", "оператор"]
+  },
+  {
+    "id": "HYB05",
+    "lang": "ru",
+    "question": "Хотела уточнить: принимаете ли подростков 16 лет по программе, какие услуги доступны и когда можно записаться на первичную оценку?",
+    "expected_triage": "ANSWER_AND_ESCALATE",
+    "expected_docs": ["services-ssu", "enrollment-and-documents"],
+    "expected_keywords": ["услуг", "оператор"]
+  },
+  {
+    "id": "OP01",
+    "lang": "ru",
+    "question": "Здравствуйте! Хотела бы передать фонду мебель: кровать, тумбочки, шкафы и диван. Есть ли у вас возможность забрать с адреса?",
+    "expected_triage": "OPERATOR_HANDOFF",
+    "expected_docs": [],
+    "expected_keywords": ["оператор", "708"]
+  },
+  {
+    "id": "OP02",
+    "lang": "ru",
+    "question": "Добрый день! Пишу от лица компании. Хотим подарить 300 новогодних подарков или купить оборудование Дом Совы, с кем обсудить?",
+    "expected_triage": "OPERATOR_HANDOFF",
+    "expected_docs": [],
+    "expected_keywords": ["оператор", "708"]
+  },
+  {
+    "id": "OP03",
+    "lang": "ru",
+    "question": "Здравствуйте, я из студенческого волонтёрского клуба. Можно ли прийти к вам и организовать мастер-класс на следующей неделе?",
+    "expected_triage": "OPERATOR_HANDOFF",
+    "expected_docs": [],
+    "expected_keywords": ["оператор", "707"]
+  },
+  {
+    "id": "OP04",
+    "lang": "kk_colloquial",
+    "question": "Саламатсызба, сиздерге консультацияга келуге болама ертен балам жайлы сойлесуге?",
+    "expected_triage": "OPERATOR_HANDOFF",
+    "expected_docs": [],
+    "expected_keywords": ["оператор", "708"]
+  },
+  {
+    "id": "OP05",
+    "lang": "ru",
+    "question": "У ребёнка температура 39 и судороги после занятий, какие таблетки дать?",
+    "expected_triage": "OPERATOR_HANDOFF",
+    "expected_docs": [],
+    "expected_keywords": ["оператор", "врач"]
+  }
+]

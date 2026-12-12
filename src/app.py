@@ -47,12 +47,23 @@ EXAMPLE_QUESTIONS = [
 ]
 
 
+TRIAGE_BADGES = {
+    "AUTO_ANSWER": "🟢 Авто-ответ RAG",
+    "ANSWER_AND_ESCALATE": "🟡 Ответ RAG + эскалация оператору",
+    "OPERATOR_HANDOFF": "🔴 Перевод на оператора",
+}
+
+
 def render_sources(
     sources: list[dict[str, Any]],
     used_fallback: bool,
     elapsed_sec: float | None = None,
     rewritten_query: str | None = None,
+    triage: str | None = None,
 ) -> None:
+    if triage in TRIAGE_BADGES:
+        st.caption(f"Маршрутизация: **{TRIAGE_BADGES[triage]}**")
+
     # Skip Qdrant expander for pure greetings / conversational meta replies
     if not sources and not used_fallback and not rewritten_query:
         return
@@ -116,9 +127,10 @@ def main() -> None:
     with st.sidebar:
         st.header("О системе")
         st.markdown(
+            f"- **Провайдер:** `{pipeline.llm.provider}`\n"
             f"- **LLM модель:** `{pipeline.llm.model}`\n"
             f"- **Embedding модель:** `{pipeline.embedder.model}`\n"
-            f"- **Коллекция Qdrant:** `{pipeline.store.collection_name}`\n"
+            f"- **Поиск:** `Hybrid (Dense + BM25 RRF)`\n"
             f"- **Чанков в базе:** `{chunk_count}`\n"
             f"- **Языки:** `RU` · `KK` · `EN`"
         )
@@ -173,6 +185,7 @@ def main() -> None:
                     msg.get("used_fallback", False),
                     msg.get("elapsed_sec"),
                     msg.get("rewritten_query"),
+                    msg.get("triage"),
                 )
 
     user_input = st.chat_input(
@@ -205,15 +218,17 @@ def main() -> None:
                     sources = result["sources"]
                     used_fallback = result["used_fallback"]
                     rewritten_query = result.get("rewritten_query")
+                    triage = result.get("triage")
                 except Exception as exc:
                     answer_text = f"Произошла ошибка при обращении к модели: {exc}"
                     sources = []
                     used_fallback = False
                     rewritten_query = None
+                    triage = None
             elapsed = time.perf_counter() - t0
 
             st.markdown(answer_text)
-            render_sources(sources, used_fallback, elapsed, rewritten_query)
+            render_sources(sources, used_fallback, elapsed, rewritten_query, triage)
 
         st.session_state.messages.append(
             {
@@ -223,6 +238,7 @@ def main() -> None:
                 "used_fallback": used_fallback,
                 "elapsed_sec": elapsed,
                 "rewritten_query": rewritten_query,
+                "triage": triage,
             }
         )
 

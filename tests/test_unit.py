@@ -95,7 +95,7 @@ class TestRAGPipelineLogic(unittest.TestCase):
         store = MagicMock()
         store.search.return_value = [
             {
-                "score": 0.52,
+                "score": 0.35,
                 "text": "Случайный текст",
                 "doc_id": "news",
                 "title": "Новости",
@@ -108,7 +108,11 @@ class TestRAGPipelineLogic(unittest.TestCase):
         llm = MagicMock()
         rag = RAGPipeline(embedder=embedder, store=store, llm=llm)
 
-        result = rag.answer("Какая погода на Марсе?", min_score=DEFAULT_MIN_SCORE)
+        result = rag.answer(
+            "Какая погода на Марсе?",
+            min_score=DEFAULT_MIN_SCORE,
+            enable_triage=False,
+        )
         self.assertTrue(result["used_fallback"])
         llm.generate.assert_not_called()
 
@@ -168,6 +172,7 @@ class TestRAGPipelineLogic(unittest.TestCase):
         ]
         llm = MagicMock()
         llm.generate.side_effect = [
+            '{"triage": "AUTO_ANSWER"}',
             "Как попасть в центр фонда Балам-ай?",
             "Орталыққа түсу үшін медициналық карта және ХҚКО өтініші қажет [1].",
         ]
@@ -175,6 +180,7 @@ class TestRAGPipelineLogic(unittest.TestCase):
         rag = RAGPipeline(embedder=embedder, store=store, llm=llm)
         res = rag.answer("калай мен балам айга кире алам?")
 
+        self.assertEqual(res["triage"], "AUTO_ANSWER")
         self.assertEqual(res["rewritten_query"], "Как попасть в центр фонда Балам-ай?")
         embedder.embed_text.assert_called_once_with("Как попасть в центр фонда Балам-ай?")
         self.assertIn("[1]", res["answer"])

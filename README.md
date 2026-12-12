@@ -116,6 +116,28 @@ Verified on 56 indexed chunks (`top_k = 4`, `min_score = 0.58`):
 
 ---
 
+## Advanced RAG Experiments (`ADVANCED_RAG_REPORT.md`)
+
+Using **24 anonymized real-world WhatsApp inquiries** (`eval/whatsapp_benchmark.json`) and 100% local **Ollama** inference (`bge-m3` + `qwen2.5:7b`), we iteratively enhanced the system from a naive dense baseline to a production-ready **Hybrid Search (Dense + BM25 RRF) + Colloquial Query Rewriting + 3-Class Intent Triage** pipeline:
+
+| Metric | Baseline (Iter 0) | Final (Iter 3) | Relative Gain |
+| :--- | :---: | :---: | :---: |
+| **Context Recall@3** (`N=19`) | 68.4% | **89.5%** | **+30.8%** |
+| **MRR@3** (`N=19`) | 0.658 | **0.833** | **+26.6%** |
+| **Operational Triage Accuracy** (`N=24`) | 41.7% | **95.8%** | **+129.7%** |
+| **End-to-End Task Success** (`N=24`) | 33.3% | **91.7%** | **+175.4%** |
+
+Run the automated benchmark locally:
+
+```bash
+.venv/bin/python -m eval.advanced_eval --mode baseline
+.venv/bin/python -m eval.advanced_eval --mode iter3_calibrated
+```
+
+See [ADVANCED_RAG_REPORT.md](ADVANCED_RAG_REPORT.md) for the full kick-off setup, error analysis, and iteration-by-iteration report.
+
+---
+
 ## Key Features
 
 - **Real Annotated Dataset:** 13 clean Russian Markdown files (~5,000 words) with YAML metadata (`id`, `title`, `category`, `language`, `source`, `last_updated`) covering enrollment documents, 8 state-standard special social services (ССУ), Tomatis therapy, adaptive school, equipment, safety, 6 Astana branches, 10 social projects, "Sezim" volunteer club, donations, and 46 partners.
