@@ -123,3 +123,6 @@ While Query Rewriting boosted `Context Recall@3` from **73.7% → 89.5%** (recov
    - All 13/14 routine Russian and Kazakh WhatsApp FAQ queries are now answered accurately at Rank #1–#3 without operator involvement.
    - All 5/5 hybrid queue/availability questions give the exact document checklist **and** safely hand off live seat checks to the operator.
    - All 5/5 operator-only requests (furniture pickup, B2B gifts, volunteer scheduling, personal booking, medical emergency) are cleanly routed to the human operator without hallucination.
+3. **Controlled Model Variable & Production Upgrade (`gemma3:12b`):**
+   - All 4 benchmark iterations above (`Baseline` → `Iter 3`) were executed on the exact same model pair (`qwen2.5:7b` + `bge-m3`) so that all reported gains strictly reflect RAG architectural improvements rather than model scaling.
+   - Following Iteration 3, live Kazakh UX testing showed that `qwen2.5:7b` occasionally produced non-idiomatic Kazakh phrasing. We therefore updated the default `OLLAMA_CHAT_MODEL` in `.env.example` and `src/llm_client.py` to `gemma3:12b` (keeping `qwen2.5:7b` and `gemini-3.5-flash-lite` selectable via `.env`) for cleaner Kazakh generation in the Streamlit UI.
