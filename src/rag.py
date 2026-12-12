@@ -26,6 +26,8 @@ COLLOQUIAL_KK_WORDS = {
     "болады",
     "керек",
     "кире",
+    "киреалам",
+    "орналасалам",
     "алам",
     "аламын",
     "айга",
@@ -417,6 +419,16 @@ class RAGPipeline:
         context_xml = self._format_context(relevant_chunks)
         history_block = self._format_history(chat_history)
 
+        lang_instruction_map = {
+            "kk": (
+                "ОБЯЗАТЕЛЬНО отвечай ПОЛНОСТЬЮ на грамотном литературном КАЗАХСКОМ языке "
+                "(переведи все пункты и пояснения из русского контекста на казахский язык; "
+                "НЕ оставляй целые предложения на русском, кроме официальных названий как «Балам-ай», «Aleumet», «ЦОН/ХҚКО»)."
+            ),
+            "en": "Reply completely in clear, polite ENGLISH, translating facts from the Russian context accurately.",
+            "ru": "Отвечай кратко, структурированно и вежливо на РУССКОМ языке.",
+        }
+
         prompt_parts = [
             f"Контекст из базы знаний фонда «Балам-ай»:\n\n{context_xml}"
         ]
@@ -426,8 +438,8 @@ class RAGPipeline:
             )
         prompt_parts.append(
             f"Оригинальный вопрос пользователя: {cleaned_question}\n\n"
-            f"Сформируй точный и вежливый ответ строго по контексту <chunk> на языке оригинального вопроса "
-            f"пользователя со ссылками [1], [2] и т.д."
+            f"{lang_instruction_map[lang]}\n"
+            f"Сформируй точный и завершённый ответ строго по контексту <chunk> со ссылками [1], [2] и т.д."
         )
         user_prompt = "\n\n".join(prompt_parts)
 
