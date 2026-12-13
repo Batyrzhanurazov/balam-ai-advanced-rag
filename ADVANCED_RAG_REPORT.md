@@ -1,3 +1,5 @@
+Demo video: https://youtu.be/cPMLEfMYUf8
+
 # Advanced RAG Research & Enhancement Report — Balam-ai Help Center
 
 ## 1. Kick-Off: Problem Statement, Business Value & Target Metrics
