@@ -11,6 +11,10 @@ QueryLang = Literal["ru", "kk", "en"]
 TriageLabel = Literal["AUTO_ANSWER", "ANSWER_AND_ESCALATE", "OPERATOR_HANDOFF"]
 
 KAZAKH_LETTERS_RE = re.compile(r"[әіңғүұқөһӘІҢҒҮҰҚӨҺ]")
+COLLOQUIAL_KK_PHRASE_RE = re.compile(
+    r"\b(бар\s+ма|жо[кқ]\s+па|бола\s+ма|керек\s+пе|ала\s+ма|бере\s+ме|келе\s+ме|екен|сиздер\w*)\b",
+    re.IGNORECASE,
+)
 LATIN_LETTERS_RE = re.compile(r"[a-zA-Z]")
 CYRILLIC_LETTERS_RE = re.compile(r"[а-яА-ЯёЁ]")
 WORD_SPLIT_RE = re.compile(r"[^\w\-]+", flags=re.UNICODE)
@@ -235,7 +239,7 @@ ESCALATION_ADDENDUM: dict[QueryLang, str] = {
 
 def detect_query_language(text: str) -> QueryLang:
     """Fast heuristic language detector for Russian, Kazakh (literary & colloquial), and English."""
-    if KAZAKH_LETTERS_RE.search(text):
+    if KAZAKH_LETTERS_RE.search(text) or COLLOQUIAL_KK_PHRASE_RE.search(text):
         return "kk"
 
     latin_count = len(LATIN_LETTERS_RE.findall(text))
