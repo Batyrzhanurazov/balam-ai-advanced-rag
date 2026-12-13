@@ -99,7 +99,7 @@ COLLOQUIAL_KK_WORDS = {
 GREETING_OR_META_PATTERNS = [
     re.compile(
         r"^(прив[еи]?т\w*|здрав?ствуй\w*|здрасте|добрый\s+(день|вечер)|доброе\s+утро|"
-        r"с[әа]л[еа]м\w*|саламат\w*|саамат\w*|амансыз\w*|ассала\w*|"
+        r"с[әа]л[еа]*м\w*|саламат\w*|самат\w*|амансыз\w*|ассала\w*|"
         r"қалайс\w*|калайс\w*|как\s+дела|hello|hi|hey|"
         r"спасибо|спс|благодарю|рахмет|рақмет|thank\s*you|thanks)[!.,?\s]*$",
         re.IGNORECASE,
@@ -255,11 +255,15 @@ def detect_query_language(text: str) -> QueryLang:
 
 
 def is_conversational_meta(text: str) -> bool:
-    """Detect pure greetings, thanks, or questions about the bot's language capabilities."""
+    """Detect pure greetings (even with stretched letters/typos), thanks, or meta-questions."""
     stripped = text.strip()
     if len(stripped) > 90:
         return False
-    return any(pattern.search(stripped) for pattern in GREETING_OR_META_PATTERNS)
+    collapsed = re.sub(r"(.)\1+", r"\1", stripped)
+    return any(
+        pattern.search(stripped) or pattern.search(collapsed)
+        for pattern in GREETING_OR_META_PATTERNS
+    )
 
 
 class RAGPipeline:
